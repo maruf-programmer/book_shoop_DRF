@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ziyo Market Kutubxona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="market-header">
+    <div class="top-row">
+      <a class="cart-corner" href="#cart" title="Savatcha">
+        <span class="cart-icon">🛒</span>
+        <span id="cartCount" class="cart-count">0</span>
+      </a>
+      <a class="brand" href="#">
+        <span class="brand-mark">Z</span>
+        <span>Ziyo Market</span>
+      </a>
+      <div class="search-shell">
+        <select id="categoryFilter"><option value="">Barcha bo'limlar</option></select>
+        <input id="searchInput" placeholder="Kitob nomi, muallif, janr yoki kategoriya qidiring">
+        <button id="searchBtn">Qidirish</button>
+      </div>
+      <div class="profile-box">
+        <span id="userBadge">Mehmon</span>
+        <button id="logoutBtn" class="plain hidden">Chiqish</button>
+      </div>
+    </div>
+    <nav class="quick-nav">
+      <a href="#books">Kitoblar</a>
+      <a href="#rentals">Ijara daftari</a>
+      <a href="#favorites">Yoqtirganlar</a>
+      <a href="#checkout">To'lov</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Online kutubxona va kitob market</p>
+        <h1>Kitobni sotib oling yoki muddatli ijaraga oling.</h1>
+        <p>Kitob sotib olish yoki ijara qilish uchun katalogga o'ting.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#books">Katalogga o'tish</a>
+          <button id="loadFeatured" class="white-btn">Top kitoblar</button>
+        </div>
+      </div>
+      <div class="deal-card">
+        <span>Haftaning taklifi</span>
+        <h2 id="featuredTitle">Kitoblar yuklanmoqda...</h2>
+        <p id="featuredMeta">Ijara, sotuv va obuna uchun tayyor</p>
+      </div>
+    </section>
+
+    <section class="auth-board" id="auth">
+      <form id="loginForm" class="auth-card">
+        <h2>Kirish</h2>
+        <input name="username" placeholder="Username" required>
+        <input name="password" type="password" placeholder="Parol" required>
+        <button type="submit">Token bilan kirish</button>
+      </form>
+      <form id="registerForm" class="auth-card">
+        <h2>Ro'yxatdan o'tish</h2>
+        <input name="username" placeholder="Username" required>
+        <input name="email" type="email" placeholder="Email">
+        <input name="password" type="password" placeholder="Parol" required>
+        <button type="submit">Account ochish</button>
+      </form>
+    </section>
+
+    <section id="books" class="market-layout">
+      <aside class="sidebar">
+        <h2>Filtrlar</h2>
+        <label>Janr</label>
+        <select id="genreFilter"><option value="">Barcha janrlar</option></select>
+        <label>Saralash</label>
+        <select id="orderingFilter">
+          <option value="-created_at">Yangi kelganlar</option>
+          <option value="-rating">Yuqori baholi</option>
+          <option value="price">Sotuv arzonlari</option>
+          <option value="rent_price">Ijara arzonlari</option>
+          <option value="-published_year">Yili yangi</option>
+        </select>
+        <div class="notice">
+          <strong>Token auth</strong>
+          <span>Like, savatcha,Yoqtirgan kitoblaringizni blegilab saqlab qoying.</span>
+        </div>
+      </aside>
+      <section class="catalog">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Katalog</p>
+            <h2>Kitoblar vitrini</h2>
+          </div>
+          <span id="resultCount" class="pill">0 ta kitob</span>
+        </div>
+        <div id="bookGrid" class="book-grid"></div>
+      </section>
+    </section>
+
+    <section class="workspace">
+      <section id="cart" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Savatcha</p>
+            <h2>Buyurtma va ijara</h2>
+          </div>
+          <span id="cartTotal" class="pill">0 so'm</span>
+        </div>
+        <div id="cartList" class="stack-list"></div>
+        <div id="checkout" class="checkout-box">
+          <h3>To'lov turi</h3>
+          <div class="payment-grid">
+            <label><input type="radio" name="payment" value="click" checked> Click</label>
+            <label><input type="radio" name="payment" value="card"> Plastik karta</label>
+            <label><input type="radio" name="payment" value="cash"> Naqd</label>
+          </div>
+          <textarea id="orderNote" placeholder="Manzil yoki buyurtma haqida izoh"></textarea>
+          <button id="checkoutBtn">Buyurtmani rasmiylashtirish</button>
+        </div>
+      </section>
+
+      <section id="favorites" class="panel">
+        <p class="eyebrow">Yoqtirganlar</p>
+        <h2>Saqlangan kitoblar</h2>
+        <div id="favoriteList" class="stack-list"></div>
+      </section>
+    </section>
+
+    <section id="rentals" class="panel rental-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Ijara daftari</p>
+          <h2>Kim oldi, qachon topshiradi</h2>
+        </div>
+        <div class="loan-search">
+          <input id="loanBorrowerSearch" placeholder="Kim olganini qidirish">
+          <input id="loanBookSearch" placeholder="Kitob bo'yicha qidirish">
+          <button id="loanSearchBtn">Topish</button>
+        </div>
+      </div>
+      <div id="loanList" class="loan-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
